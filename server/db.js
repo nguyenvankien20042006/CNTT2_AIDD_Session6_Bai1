@@ -6,10 +6,21 @@ export const db = new DatabaseSync(fileURLToPath(new URL('./data.db', import.met
 db.exec(`
   CREATE TABLE IF NOT EXISTS rooms (id INTEGER PRIMARY KEY, name TEXT NOT NULL, capacity INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS bookings (
-    id INTEGER PRIMARY KEY, room_id INTEGER NOT NULL REFERENCES rooms(id), owner TEXT NOT NULL,
-    title TEXT NOT NULL, date TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL
+    id INTEGER PRIMARY KEY,
+    room_id INTEGER NOT NULL REFERENCES rooms(id),
+    owner TEXT NOT NULL,
+    title TEXT NOT NULL,
+    date TEXT NOT NULL,
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'booked'
   );
 `);
+
+const columns = db.prepare('PRAGMA table_info(bookings)').all();
+if (!columns.some((column) => column.name === 'status')) {
+  db.exec("ALTER TABLE bookings ADD COLUMN status TEXT NOT NULL DEFAULT 'booked'");
+}
 
 if (db.prepare('SELECT COUNT(*) AS total FROM rooms').get().total === 0) {
   const addRoom = db.prepare('INSERT INTO rooms (id, name, capacity) VALUES (?, ?, ?)');

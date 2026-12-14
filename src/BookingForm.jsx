@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {CURRENT_USER, DEFAULT_BOOKING_DATE} from './utils/date.js';
+import {CURRENT_USER, DEFAULT_BOOKING_DATE, formatDateVN, openNativePicker} from './utils/date.js';
 
 const createEmptyForm = (roomId = '1', date = DEFAULT_BOOKING_DATE) => ({
   roomId,
@@ -98,7 +98,7 @@ export default function BookingForm({prefill}) {
           <form className="booking-form" onSubmit={submit}>
             <div className="form-field">
               <label htmlFor="booking-room">Phòng</label>
-              <select id="booking-room" {...field('roomId')}>
+              <select id="booking-room" name="roomId" {...field('roomId')}>
                 {rooms.map((room) => (
                   <option key={room.id} value={room.id}>
                     {room.name}
@@ -111,6 +111,7 @@ export default function BookingForm({prefill}) {
               <label htmlFor="booking-title">Nội dung</label>
               <input
                 id="booking-title"
+                name="title"
                 type="text"
                 placeholder="Nhập nội dung cuộc họp"
                 {...field('title')}
@@ -119,18 +120,48 @@ export default function BookingForm({prefill}) {
 
             <div className="form-field">
               <label htmlFor="booking-date">Ngày</label>
-              <input id="booking-date" type="date" {...field('date')} />
+              <div className="date-input-box">
+                <span>{formatDateVN(form.date)}</span>
+                <svg
+                  className="date-input-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <input
+                  id="booking-date"
+                  name="date"
+                  type="date"
+                  className="date-chip-input"
+                  value={form.date}
+                  onChange={(event) =>
+                    setForm({...form, date: event.target.value || DEFAULT_BOOKING_DATE})
+                  }
+                  onClick={openNativePicker}
+                />
+              </div>
             </div>
 
             <div className="form-row">
               <div className="form-field">
                 <label htmlFor="booking-start">Từ</label>
-                <input id="booking-start" type="time" {...field('startTime')} />
+                <input id="booking-start" name="startTime" type="time" {...field('startTime')} />
               </div>
 
               <div className="form-field">
                 <label htmlFor="booking-end">Đến</label>
-                <input id="booking-end" type="time" {...field('endTime')} />
+                <input id="booking-end" name="endTime" type="time" {...field('endTime')} />
               </div>
             </div>
 

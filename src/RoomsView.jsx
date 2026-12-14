@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
-import {DEFAULT_VIEW_DATE, formatDateVN} from './utils/date.js';
+import {DEFAULT_VIEW_DATE, formatDateVN, openNativePicker} from './utils/date.js';
 
 export default function RoomsView({onQuickBook}) {
   const [selectedDate, setSelectedDate] = useState(DEFAULT_VIEW_DATE);
@@ -40,14 +40,6 @@ export default function RoomsView({onQuickBook}) {
     setSelectedDate(event.target.value || DEFAULT_VIEW_DATE);
   };
 
-  const openNativePicker = (event) => {
-    try {
-      event.currentTarget.showPicker?.();
-    } catch {
-      // Ignore browsers that restrict showPicker()
-    }
-  };
-
   const bookingsByRoom = new Map();
   for (const booking of bookings) {
     const list = bookingsByRoom.get(booking.roomId) || [];
@@ -60,9 +52,11 @@ export default function RoomsView({onQuickBook}) {
       <h1 className="page-title">Phòng họp</h1>
 
       <div className="toolbar">
-        <label className="date-chip">
+        <label className="date-chip" htmlFor="rooms-date-filter">
           <span>Ngày: {formatDateVN(selectedDate)}</span>
           <input
+            id="rooms-date-filter"
+            name="date"
             type="date"
             className="date-chip-input"
             aria-label="Chọn ngày xem lịch phòng"

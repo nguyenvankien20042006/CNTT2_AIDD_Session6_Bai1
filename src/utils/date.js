@@ -9,3 +9,11 @@ export function formatDateVN(isoDate) {
   const [year, month, day] = parts;
   return `${day}/${month}/${year}`;
 }
+
+export function openNativePicker(event) {
+  try {
+    event.currentTarget.showPicker?.();
+  } catch {
+    // Ignore browsers that restrict showPicker()
+  }
+}

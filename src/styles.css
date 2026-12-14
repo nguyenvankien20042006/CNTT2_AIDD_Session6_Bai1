@@ -328,6 +328,37 @@ select {
   border-color: var(--brand);
 }
 
+.date-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.date-input-box:focus-within {
+  outline: 2px solid rgba(179, 18, 27, 0.2);
+  border-color: var(--brand);
+}
+
+.date-input-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.date-input-box .date-chip-input {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
